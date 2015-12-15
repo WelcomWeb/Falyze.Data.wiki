@@ -99,4 +99,15 @@ Falyze.Data only need a connection string to a SQL Server instance to work;
 
 ### Retrieve all products with attached category ID
 
-    var products = context.SelectMany<Product>("select p.Id as Id, p.Name as Name, p.Price as Price, c.Id as CategoryId from product_list as p left outer join product_in_categories as pic on pic.ProductId = p.Id left outer join categories as c on c.Id = pic.CategoryId");
+    var products = context.SelectMany<Product>(
+            "select " +
+                "p.Id as Id, " +
+                "p.Name as Name, " +
+                "p.Price as Price, " +
+                "c.Id as CategoryId " +
+                "from product_list as p " +
+                    "left outer join product_in_categories as pic " +
+                        "on pic.ProductId = p.Id " +
+                    "left outer join categories as c " +
+                        "on c.Id = pic.CategoryId"
+    );
