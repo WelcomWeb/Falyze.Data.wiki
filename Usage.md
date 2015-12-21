@@ -5,7 +5,7 @@ Falyze.Data need to know your POCOs to be able to handle the mapping from and to
 
 If your POCO is named differently than the table they reference, we need to explicitly tell Falyze.Data in which table the entity resides:
 
-    [Falyze.Data.Table("product_list")]
+    [Falyze.Data.Table(TableName = "product_list")]
     public class Product : Falyze.Data.Entity {}
 
 To enable deletion and updates to an entity with automatic referencing, Falyze.Data also needs to know the primary key of the table. This is not always a necessity - but should be viewed as good programming practice:
